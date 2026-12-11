@@ -37,7 +37,7 @@ footer{text-align:center;color:#94a3b8;font-size:13px;padding:20px}
 <p style="font-size:14px">故障码查询 · 诊断协议 · 维修工具 · 高压安全 · AI 故障诊断助手</p>
 </header>
 <nav>
-<a href="#codes">故障码查询</a><a href="#photos">照片视频</a><a href="#protocols">诊断协议</a><a href="#tools">维修工具</a><a href="#safety">高压安全</a><a href="#ai">AI 诊断助手</a><a href="#models">品牌车型库</a>
+<a href="#codes">故障码查询</a><a href="#photos">照片视频</a><a href="#motor-battery">电机电池位置</a><a href="#protocols">诊断协议</a><a href="#tools">维修工具</a><a href="#safety">高压安全</a><a href="#ai">AI 诊断助手</a><a href="#models">品牌车型库</a>
 </nav>
 <main>
 
@@ -59,6 +59,15 @@ footer{text-align:center;color:#94a3b8;font-size:13px;padding:20px}
 <iframe width="100%" height="315" src="https://www.youtube-nocookie.com/embed/J8PG6pu3rto" title="电动车 12V 电池更换视频" frameborder="0" allowfullscreen style="border-radius:10px;max-width:560px"></iframe>
 <p style="font-size:14px;color:#94a3b8">视频：电动车 12V 辅助电池更换（仅 12V 系统，不是高压动力电池）。高压动力电池禁止自行维修。</p>
 </div>
+</section>
+
+<section id="motor-battery">
+<h2>⚙️ 电机 / 电池位置</h2>
+<p>输入品牌或车型搜索，例如：比亚迪、特斯拉、蔚来、Model 3、秦PLUS。</p>
+<p><b>通用规律：</b>绝大多数纯电动车的动力电池都在底盘中部、座椅下方的地板里（前后轴之间），电机在前轴、后轴或前后双电机；插电混动车的电池也在地板下，电机多在前轴。12V 小电池位置各车型不同，以厂家手册为准。</p>
+<input id="mbq" placeholder="搜索品牌 / 车型，例如 比亚迪 / Model Y / 蔚来" oninput="searchMB()">
+<table><thead><tr><th>品牌车型</th><th>驱动</th><th>电机位置</th><th>动力电池位置</th><th>备注</th></tr></thead><tbody id="mbRows"></tbody></table>
+<div class="note" style="margin-top:12px">本表为公开技术资料整理，仅供参考：不同年款、不同配置的同一车型，电机和电池布局可能不同。维修、拆卸前必须核对该车型的厂家维修手册；动力电池是高压部件，禁止非专业人员自行拆卸。</div>
 </section>
 
 <section id="protocols">
@@ -151,6 +160,40 @@ function searchCodes(){
   const q=document.getElementById('q').value.trim().toLowerCase();
   render(q?CODES.filter(c=>(c[0]+c[1]+c[2]).toLowerCase().includes(q)):CODES);
 }
+const MB=[
+["比亚迪 秦PLUS DM-i","前驱","前轴，横置，单电机","底盘地板下方","刀片电池，磷酸铁锂"],
+["比亚迪 秦PLUS EV","前驱","前轴，单电机","底盘地板下方","刀片电池"],
+["比亚迪 海豚","前驱","前轴，集成式智能前驱总成","底盘地板下方","刀片电池，E3.0 平台"],
+["比亚迪 汉 EV","前驱 / 四驱","前轴；四驱版前后双电机","底盘地板下方","刀片电池"],
+["比亚迪 海豹","后驱 / 四驱","后轴；四驱版前后双电机","底盘地板下方","刀片电池，CTB 车身电池一体化"],
+["比亚迪 宋PLUS DM-i","前驱","前轴，单电机","底盘地板下方","刀片电池"],
+["特斯拉 Model 3","后驱 / 四驱","后轴为主；四驱版前后双电机","座舱地板下方，前后轴之间","后驱版单后电机，四驱版前后双电机"],
+["特斯拉 Model Y","后驱 / 四驱","后轴为主；四驱版前后双电机","座舱地板下方，前后轴之间","结构电池包车型，电池即车身地板"],
+["特斯拉 Model S","四驱","前后双电机","座舱地板下方，前后轴之间","双电机四驱"],
+["特斯拉 Model X","四驱","前后双电机","座舱地板下方，前后轴之间","双电机四驱"],
+["蔚来 ES6","四驱","前 150kW 感应电机 + 后 210kW 永磁电机","底盘地板下方，可换电","双电机四驱，支持换电"],
+["蔚来 ET5 / ET5T","四驱","前后双电机","底盘地板下方，可换电","双电机四驱，支持换电"],
+["理想 L7","四驱（增程）","前后双电机，1.5T 增程器在前舱","底盘地板下方","增程式：发动机不直接驱动车轮，只发电"],
+["理想 L8 / L9","四驱（增程）","前后双电机，1.5T 增程器在前舱","底盘地板下方","增程式，双电机四驱"],
+["小鹏 P7","后驱 / 四驱","后轴单电机；四驱版前后双电机","底盘地板下方，超薄电池包","后驱版单后电机"],
+["小鹏 G9","后驱 / 四驱","后轴 230kW 单电机；四驱版前后双电机","底盘地板下方","800V 平台"],
+["小鹏 MONA M03","前驱","前轴，单电机","底盘地板下方","前驱单电机"],
+["问界 M7","四驱（增程）","前后双电机，增程器在前舱","底盘地板下方","增程式，双电机四驱"],
+["问界 M5","后驱 / 四驱","后轴为主；四驱版前后双电机","底盘地板下方","增程式 / 纯电版布局相同位置"],
+["五菱 宏光MINI EV","后驱","后轴，单电机","底盘地板下方，座椅下方","后置后驱小车，电池在地板下"],
+["大众 ID.4 / ID.6","后驱 / 四驱","后轴为主；四驱版前后双电机","底盘地板下方，MEB 平台","后驱版单后电机"],
+["广汽埃安 AION Y","前驱","前轴，单电机","底盘地板下方","弹匣电池，前驱单电机"],
+["长安 深蓝 SL03","后驱 / 四驱","后轴为主；四驱版前后双电机","底盘地板下方","增程版增程器在前舱"],
+["零跑 C11","后驱 / 四驱","后轴为主；四驱版前后双电机","底盘地板下方","后驱版单后电机"]
+];
+function renderMB(list){
+  document.getElementById('mbRows').innerHTML=list.map(c=>'<tr><td><b>'+c[0]+'</b></td><td>'+c[1]+'</td><td>'+c[2]+'</td><td>'+c[3]+'</td><td>'+c[4]+'</td></tr>').join('')||'<tr><td colspan="5">没有找到该车型，数据库还在扩充中，先按通用规律判断：电池在底盘地板下，电机看驱动形式（前驱在前轴、后驱在后轴、四驱前后都有）。</td></tr>';
+}
+function searchMB(){
+  const q=document.getElementById('mbq').value.trim().toLowerCase();
+  renderMB(q?MB.filter(c=>(c[0]+c[1]+c[2]+c[3]+c[4]).toLowerCase().includes(q)):MB);
+}
+renderMB(MB);
 render(CODES);
 function diagnose(){
   const s=document.getElementById('symptom').value.trim();
