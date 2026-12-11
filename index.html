@@ -26,7 +26,7 @@ td,th{border-bottom:1px solid #334155;padding:8px 6px;text-align:left;vertical-a
 th{color:#7dd3fc}
 .note{background:#451a03;border:1px solid #9a3412;color:#fed7aa;border-radius:8px;padding:12px;font-size:14px}
 .safe{background:#052e16;border:1px solid #166534;color:#bbf7d0;border-radius:8px;padding:12px;font-size:14px}
-footer{text-align:center;color:#94a3b8;font-size:13px;padding:20px}
+details{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;margin-bottom:10px} summary{cursor:pointer;color:#7dd3fc;font-weight:bold;font-size:16px} details p,details li{font-size:14px} footer{text-align:center;color:#94a3b8;font-size:13px;padding:20px}
 .tag{display:inline-block;background:#0ea5e9;color:#fff;border-radius:20px;padding:2px 10px;font-size:12px;margin:2px}
 </style>
 </head>
@@ -37,7 +37,7 @@ footer{text-align:center;color:#94a3b8;font-size:13px;padding:20px}
 <p style="font-size:14px">故障码查询 · 诊断协议 · 维修工具 · 高压安全 · AI 故障诊断助手</p>
 </header>
 <nav>
-<a href="#codes">故障码查询</a><a href="#photos">照片视频</a><a href="#motor-battery">电机电池位置</a><a href="#protocols">诊断协议</a><a href="#tools">维修工具</a><a href="#safety">高压安全</a><a href="#ai">AI 诊断助手</a><a href="#models">品牌车型库</a>
+<a href="#codes">故障码查询</a><a href="#photos">照片视频</a><a href="#motor-battery">电机电池位置</a><a href="#textbook">教科书</a><a href="#protocols">诊断协议</a><a href="#tools">维修工具</a><a href="#safety">高压安全</a><a href="#ai">AI 诊断助手</a><a href="#models">品牌车型库</a>
 </nav>
 <main>
 
@@ -110,6 +110,93 @@ footer{text-align:center;color:#94a3b8;font-size:13px;padding:20px}
 <textarea id="symptom" rows="3" placeholder="例如：仪表亮故障灯，故障码 P0420，油耗变高"></textarea>
 <button onclick="diagnose()">开始诊断</button>
 <div id="aiResult" style="margin-top:12px"></div>
+</section>
+
+<section id="textbook">
+<h2>📖 新能源汽车维修教科书</h2>
+<p>按教科书结构整理，从基础到诊断维修，点开每一章查看。内容为通用维修知识，具体车型以厂家手册为准。</p>
+
+<details open><summary>第一章 新能源汽车概述</summary>
+<p><b>分类：</b>纯电动 BEV（只用电）、插电混动 PHEV（油+电，可外接充电）、油电混动 HEV（油+电，不可外接充电）、燃料电池 FCEV（氢燃料电池发电）。</p>
+<p><b>三大件：</b>动力电池、驱动电机、电控系统，合称“三电”。再加上充电系统、热管理系统、高压线束和整车控制。</p>
+<p><b>与燃油车的区别：</b>没有发动机、变速箱、排气系统；多了高压电池、电机、电控；保养重点在电池健康、绝缘、冷却液和软件。</p>
+</details>
+
+<details><summary>第二章 动力电池</summary>
+<p><b>种类：</b>磷酸铁锂（寿命长、安全性好、能量密度较低）、三元锂（能量密度高、续航长、低温性能好、成本高）。</p>
+<p><b>结构：</b>电芯 → 模组 → 电池包。电池包内有电芯、采样线、BMS、接触器、熔断器、冷却管路、加热膜。</p>
+<p><b>BMS 电池管理系统：</b>监测每节电芯电压、温度、电流，算 SOC（剩余电量）和 SOH（健康度），控制充放电，均衡电芯，做绝缘监测和故障保护。</p>
+<p><b>常见故障：</b>单体压差大、电池过热、绝缘故障、充电中断、续航骤降。检查：读 BMS 数据流，看单体电压、温差、绝缘电阻；压差过大先均衡，均衡无效再按厂家流程处理单体或模组。</p>
+<p><b>安全：</b>电池包禁止自行拆开；冒烟、起火、漏液立即撤离报警。</p>
+</details>
+
+<details><summary>第三章 驱动电机</summary>
+<p><b>种类：</b>永磁同步电机（效率高、体积小，主流）、交流感应电机（成本低、高速性能好）、开关磁阻电机（结构简单，应用较少）。</p>
+<p><b>结构：</b>定子、转子、绕组、轴承、位置传感器（旋变）。电机与减速器、差速器常集成在一起，叫电驱总成。</p>
+<p><b>工作原理：</b>电控把电池直流电变成三相交流电，驱动电机旋转；减速后传给车轮。刹车时电机反转发电，叫能量回收。</p>
+<p><b>常见故障：</b>异响（轴承、减速器）、动力不足、电机过热、旋变故障、绝缘故障。检查：听异响来源，读电机温度、转速、电流数据，测绝缘电阻，查冷却液。</p>
+<p><b>位置：</b>前驱在前轴，后驱在后轴，四驱前后各一个，见本站“电机 / 电池位置”表。</p>
+</details>
+
+<details><summary>第四章 电控系统</summary>
+<p><b>逆变器：</b>把电池直流电变成交流电驱动电机，也把回收的交流电变成直流电充回电池。</p>
+<p><b>DC-DC 变换器：</b>把高压直流电降成 12V，给低压电器和 12V 电池充电。DC-DC 坏了，12V 电池会亏电，全车低压系统会出问题。</p>
+<p><b>OBC 车载充电机：</b>交流慢充时，把 220V 交流电变成直流电给动力电池充电。直流快充不经过 OBC，直接给电池充电。</p>
+<p><b>VCU 整车控制器：</b>整车的大脑，接收油门、刹车、挡位信号，协调电池、电机、充电、热管理。</p>
+<p><b>MCU 电机控制器：</b>直接控制电机，接收 VCU 的扭矩指令。</p>
+<p><b>常见故障：</b>无法上高压、无法充电、动力受限、报电控故障。先读故障码，再查高压互锁、绝缘、12V 供电。</p>
+</details>
+
+<details><summary>第五章 充电系统</summary>
+<p><b>交流慢充：</b>家用 220V 或 380V，功率 3.3kW / 7kW / 11kW，充满要几小时，经过 OBC。慢充对电池寿命友好。</p>
+<p><b>直流快充：</b>充电桩直接输出直流电，功率 60kW～480kW，30 分钟左右充到 80%。快充发热大，电池热管理要跟上。</p>
+<p><b>充电口：</b>国标交流口 7 孔、直流口 9 孔，位置多在车身侧面翼子板或前脸，见各车型手册。</p>
+<p><b>常见故障：</b>插枪无反应（充电枪、充电口、互锁、OBC）、充一半断开（过热、桩故障、电池保护）、充电慢（温度低、桩功率低、电池老化）。检查：换桩试充、查充电口针脚烧蚀、读充电相关故障码。</p>
+</details>
+
+<details><summary>第六章 热管理系统</summary>
+<p><b>作用：</b>给电池、电机、电控降温或加热，让它们工作在合适温度。电池最怕过热和过冷。</p>
+<p><b>组成：</b>冷却液、水泵、散热器、冷媒、热泵、PTC 加热器、电池冷却板。</p>
+<p><b>热泵：</b>用少量电搬运热量，冬天给电池和座舱加热，比 PTC 省电，续航掉得少。</p>
+<p><b>常见故障：</b>电池过热报警、充电功率受限、空调不制冷 / 不制热、冷却液泄漏。检查：冷却液液位、管路泄漏、水泵工作、风扇工作、读温度数据流。</p>
+</details>
+
+<details><summary>第七章 高压安全与防护</summary>
+<p><b>高压件识别：</b>橙色线束、橙色插头就是高压。看到橙色，先停手，先确认断电。</p>
+<p><b>作业流程：</b>断电 → 等待放电（按厂家规定时间）→ 验电 → 挂牌上锁 → 再作业。缺一步都不行。</p>
+<p><b>防护：</b>绝缘手套、绝缘靴、护目镜，工具要绝缘，禁止戴金属手表、戒指作业。</p>
+<p><b>绝缘检测：</b>用 1000V 绝缘表测高压部件对车身的绝缘电阻，低于厂家标准就是绝缘故障，要分段排查：电池、电机、空调压缩机、充电口逐段断开测。</p>
+<p><b>急救：</b>触电先断电再救人，不要直接用手拉触电者。电池起火不要用水直接扑救高压电池，撤离报警。</p>
+</details>
+
+<details><summary>第八章 诊断方法</summary>
+<p><b>1. 问诊：</b>问清故障现象、什么时候出现、什么工况、有没有改装、事故、水泡。</p>
+<p><b>2. 读码：</b>OBD-II 读故障码和冻结帧，记下来再清码试车，看故障重不重现。</p>
+<p><b>3. 读数据流：</b>电池单体电压、温差、SOC、绝缘电阻、电机温度、转速、电流、充电电压电流。</p>
+<p><b>4. 测：</b>万用表测电压、电阻；绝缘表测绝缘；示波器看波形；烟雾测漏查进气、查冷却管路。</p>
+<p><b>5. 查资料：</b>对照厂家维修手册、电路图、维修通报，不要凭经验换件。</p>
+<p><b>6. 验证：</b>修完清码试车，复现原故障工况，确认故障消除，数据正常。</p>
+</details>
+
+<details><summary>第九章 常见故障维修案例</summary>
+<p><b>无法上高压 / 无法启动：</b>查 12V 电池、查高压互锁、查绝缘、查 BMS 和 VCU 故障码。12V 亏电是最常见原因之一。</p>
+<p><b>无法充电：</b>先换桩、换枪试；查充电口烧蚀、查 OBC、查充电互锁、查电池温度。</p>
+<p><b>续航骤降：</b>查单体压差、查 SOH、查轮胎气压、查空调和热管理、冬天属正常衰减。</p>
+<p><b>动力受限 / 龟速：</b>查电池温度、SOC、电机温度、绝缘、故障码，多数是系统保护限功率。</p>
+<p><b>异响：</b>区分电机、减速器、悬架、轮胎；电机异响多在加速 / 回收时出现，减速器异响与车速相关。</p>
+<p><b>空调不冷 / 不热：</b>查冷媒、压缩机（电动压缩机是高压件）、热泵、PTC、冷却液。</p>
+</details>
+
+<details><summary>第十章 维修流程与规范</summary>
+<p><b>接车：</b>登记车型、年款、里程、故障现象，检查外观、记录原有损伤。</p>
+<p><b>诊断：</b>按第八章流程，先读码、读数据，再动手，不盲目换件。</p>
+<p><b>报价：</b>先说清故障原因、维修方案、配件价格、工时，客户同意再修。</p>
+<p><b>维修：</b>高压作业按第七章流程，拆下的高压件做好绝缘防护，扭矩按手册打。</p>
+<p><b>交车：</b>清码试车，复现故障工况，确认正常；交代注意事项，比如充电、保养周期；留好维修记录。</p>
+<p><b>保养：</b>定期检查电池健康、绝缘、冷却液、轮胎、制动、底盘；软件按厂家要求升级。</p>
+</details>
+
+<div class="note">教科书内容为通用维修知识整理，仅供学习参考。每一款车型的具体结构、参数、维修步骤以厂家维修手册为准；高压作业必须由专业人员按厂家流程操作。</div>
 </section>
 
 <section id="models">
