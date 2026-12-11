@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新能源维修 — 中文新能源汽车维修诊断平台</title>
+<meta name="description" content="新能源维修：中文新能源汽车维修诊断平台。故障码查询、诊断协议、维修工具、高压安全与 AI 故障诊断助手。">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+header{background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#fff;padding:36px 20px;text-align:center}
+header h1{margin:0;font-size:32px} header p{margin:8px 0 0;opacity:.92}
+nav{background:#1e293b;padding:10px 20px;text-align:center;position:sticky;top:0}
+nav a{color:#bae6fd;margin:0 10px;text-decoration:none;font-size:14px}
+main{max-width:960px;margin:0 auto;padding:20px}
+section{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px;margin-bottom:20px}
+h2{margin-top:0;color:#7dd3fc;font-size:20px}
+h3{color:#86efac}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:15px}
+button{background:#0ea5e9;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:15px;cursor:pointer;margin-top:10px}
+button:hover{background:#0284c7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px}
+.card b{color:#7dd3fc}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #334155;padding:8px 6px;text-align:left;vertical-align:top}
+th{color:#7dd3fc}
+.note{background:#451a03;border:1px solid #9a3412;color:#fed7aa;border-radius:8px;padding:12px;font-size:14px}
+.safe{background:#052e16;border:1px solid #166534;color:#bbf7d0;border-radius:8px;padding:12px;font-size:14px}
+footer{text-align:center;color:#94a3b8;font-size:13px;padding:20px}
+.tag{display:inline-block;background:#0ea5e9;color:#fff;border-radius:20px;padding:2px 10px;font-size:12px;margin:2px}
+</style>
+</head>
+<body>
+<header>
+<h1>新能源维修</h1>
+<p>中文新能源汽车维修诊断平台 · non.wwxx.uk</p>
+<p style="font-size:14px">故障码查询 · 诊断协议 · 维修工具 · 高压安全 · AI 故障诊断助手</p>
+</header>
+<nav>
+<a href="#codes">故障码查询</a><a href="#protocols">诊断协议</a><a href="#tools">维修工具</a><a href="#safety">高压安全</a><a href="#ai">AI 诊断助手</a><a href="#models">品牌车型库</a>
+</nav>
+<main>
+
+<section id="codes">
+<h2>🔍 故障码查询</h2>
+<p>输入故障码（如 P0420）或关键词（如 氧传感器、电池）搜索。以下为通用 OBD-II 故障码的通用含义，具体车型以厂家维修手册为准。</p>
+<input id="q" placeholder="输入故障码或关键词，例如 P0300 / 失火 / 电池" oninput="searchCodes()">
+<table><thead><tr><th>故障码</th><th>通用含义</th><th>常见检查方向</th></tr></thead><tbody id="codeRows"></tbody></table>
+<div class="note" style="margin-top:12px">注意：本站不宣称支持某一具体品牌、车型、年款。不同车型的同一故障码，触发条件和维修步骤可能不同，维修前请核对该车型的厂家资料。</div>
+</section>
+
+<section id="protocols">
+<h2>📡 诊断协议</h2>
+<div class="grid">
+<div class="card"><b>OBD-II</b><p>车载诊断二代标准。16 针接口，读取故障码、冻结帧、数据流。读码为只读操作，是最基础、最安全的诊断方式。</p></div>
+<div class="card"><b>UDS（ISO 14229）</b><p>统一诊断服务。支持读取故障、数据、例程控制、刷写等。写入类操作有风险，必须按厂家流程、经确认后才可执行。</p></div>
+<div class="card"><b>CAN 总线</b><p>控制器局域网络，车内各控制单元之间通信的总线。诊断仪通过 CAN 与发动机、电池、电驱等控制单元通信。</p></div>
+<div class="card"><b>DoIP（ISO 13400）</b><p>基于以太网的诊断协议，传输速度快，常用于新车型和刷写、大数据量诊断。需要专用以太网诊断接口。</p></div>
+</div>
+<div class="safe" style="margin-top:12px">本站原则：默认只读，不向真实车辆发送未经验证的控制指令。任何写入、复位、刷写操作，必须先核对车型资料并经专业人员确认。</div>
+</section>
+
+<section id="tools">
+<h2>🔧 维修工具</h2>
+<div class="grid">
+<div class="card"><b>诊断类</b><p>OBD-II 诊断仪、专用诊断电脑、示波器、万用表</p></div>
+<div class="card"><b>高压安全类</b><p>绝缘手套、绝缘靴、护目镜、1000V 绝缘表、验电笔</p></div>
+<div class="card"><b>电池 / 电驱类</b><p>电池均衡仪、电池内阻测试、电机绝缘检测、冷却液加注设备</p></div>
+<div class="card"><b>常规维修类</b><p>举升机、扭力扳手、轮胎拆装、制动 / 底盘工具</p></div>
+</div>
+<p style="font-size:14px;color:#94a3b8">工具清单为通用参考，具体工具型号需按维修项目和车型要求选择。</p>
+</section>
+
+<section id="safety">
+<h2>⚠️ 高压安全（必读）</h2>
+<ol>
+<li>新能源车高压系统电压可达数百伏，<b>非专业人员不要擅自拆卸高压部件</b>。</li>
+<li>作业前：断开高压维修开关 / 断电，等待厂家规定的放电时间，验电确认无电压。</li>
+<li>佩戴绝缘手套、护目镜等防护装备，挂牌上锁，防止他人误合闸。</li>
+<li>禁止带电插拔高压线束，禁止用水冲洗高压部件和电池包。</li>
+<li>电池冒烟、起火、漏液时立即撤离并报警，不要自行扑救高压电池火灾。</li>
+<li>涉及高压的维修、检测，应由持有相应资质的专业人员按厂家流程操作。</li>
+</ol>
+</section>
+
+<section id="ai">
+<h2>🤖 AI 故障诊断助手（规则版）</h2>
+<p>输入故障现象或故障码，助手给出通用排查思路（仅供参考，不代替专业诊断，不发送任何车辆控制指令）。</p>
+<textarea id="symptom" rows="3" placeholder="例如：仪表亮故障灯，故障码 P0420，油耗变高"></textarea>
+<button onclick="diagnose()">开始诊断</button>
+<div id="aiResult" style="margin-top:12px"></div>
+</section>
+
+<section id="models">
+<h2>🚗 品牌车型与故障数据库</h2>
+<p>数据库正在建设中。目前只提供通用故障码和通用维修知识，<b>暂不宣称支持任何具体品牌、车型、年款</b>。每一款车型的故障数据，必须经过厂家资料核对和实车验证后才会上线。</p>
+<p><span class="tag">通用故障码库：已上线</span><span class="tag">诊断协议资料：已上线</span><span class="tag">高压安全流程：已上线</span><span class="tag">车型专属数据：建设中</span><span class="tag">实车验证：建设中</span></p>
+<p style="font-size:14px;color:#94a3b8">开源参考：Caruspex（MIT）、odxtools（MIT）、obdium（GPL-3.0）、universal-diagnostic-tool（AGPL-3.0）。本站为自建内容，不直接复制上述项目代码；openpilot 为驾驶辅助系统，不作为诊断工具集成。详细审查见仓库中的开源项目审查报告。</p>
+</section>
+
+</main>
+<footer>
+<p>新能源维修 · non.wwxx.uk · 中文新能源汽车维修诊断平台</p>
+<p>本站内容为学习参考，不替代厂家维修手册。高压作业请由专业人员操作，安全第一。</p>
+</footer>
+<script>
+const CODES=[
+["P0300","随机 / 多缸失火","火花塞、点火线圈、喷油嘴、进气漏气、燃油压力"],
+["P0301","第 1 缸失火","第 1 缸点火线圈、火花塞、喷油嘴"],
+["P0302","第 2 缸失火","第 2 缸点火线圈、火花塞、喷油嘴"],
+["P0303","第 3 缸失火","第 3 缸点火线圈、火花塞、喷油嘴"],
+["P0304","第 4 缸失火","第 4 缸点火线圈、火花塞、喷油嘴"],
+["P0171","混合气过稀（第 1 列）","进气漏气、燃油压力低、空气流量计、氧传感器"],
+["P0172","混合气过浓（第 1 列）","喷油嘴泄漏、燃油压力高、空气流量计"],
+["P0101","空气流量计性能问题","空气流量计脏污、进气漏气、线束"],
+["P0113","进气温度传感器高输入","进气温度传感器、线束"],
+["P0128","冷却液温度过低 / 节温器","节温器卡滞、冷却液温度传感器"],
+["P0135","氧传感器加热电路故障","氧传感器加热器、保险、线束"],
+["P0401","废气再循环流量不足","EGR 阀、EGR 管路积碳、真空管"],
+["P0420","三元催化效率低（第 1 列）","三元催化器、氧传感器、失火、燃油"],
+["P0430","三元催化效率低（第 2 列）","三元催化器、氧传感器"],
+["P0442","蒸发排放小泄漏","油箱盖、碳罐电磁阀、管路"],
+["P0455","蒸发排放大泄漏","油箱盖未拧紧、管路破裂、碳罐"],
+["P0449","蒸发排放通风阀电路","碳罐通风阀、线束、保险"],
+["P0507","怠速转速高于期望值","节气门积碳、进气漏气、怠速控制"],
+["P0700","变速箱控制系统故障请求","读取变速箱控制单元的具体故障码"],
+["P0730","变速箱速比不正确","变速箱油、电磁阀、离合器、控制单元"],
+["P0A80","混合动力电池组老化 / 性能下降","动力电池单体压差、电池冷却、电池管理单元"],
+["P0A7F","混合动力电池组性能下降","动力电池健康度、单体电压、温度"],
+["P0AA6","高压系统绝缘故障","高压线束绝缘、电池包、电机、空调压缩机绝缘"],
+["U0100","与发动机控制单元失去通信","CAN 线束、控制单元供电、保险"],
+["U0121","与防抱死制动控制单元失去通信","CAN 线束、ABS 控制单元供电"],
+["B0001","驾驶员安全气囊电路故障","气囊线束、时钟弹簧（需专业处理，勿自行拆气囊）"]
+];
+function render(list){
+  document.getElementById('codeRows').innerHTML=list.map(c=>'<tr><td><b>'+c[0]+'</b></td><td>'+c[1]+'</td><td>'+c[2]+'</td></tr>').join('')||'<tr><td colspan="3">没有找到匹配的故障码，请换一个关键词试试。</td></tr>';
+}
+function searchCodes(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  render(q?CODES.filter(c=>(c[0]+c[1]+c[2]).toLowerCase().includes(q)):CODES);
+}
+render(CODES);
+function diagnose(){
+  const s=document.getElementById('symptom').value.trim();
+  const el=document.getElementById('aiResult');
+  if(!s){el.innerHTML='<div class="note">请先输入故障现象或故障码。</div>';return;}
+  const code=(s.match(/[PBUC]\d{4}/i)||[])[0];
+  const hit=code?CODES.find(c=>c[0].toUpperCase()===code.toUpperCase()):null;
+  let html='<div class="card"><b>通用排查思路（仅供参考）</b><p>你输入的是：'+s.replace(/</g,'&lt;')+'</p>';
+  if(hit){html+='<p>故障码 '+hit[0]+'：'+hit[1]+'。常见检查方向：'+hit[2]+'。</p>';}
+  else{html+='<p>未匹配到具体故障码，建议先用 OBD-II 诊断仪读取准确故障码和冻结帧，再按码排查。</p>';}
+  html+='<p>通用步骤：1）读取并记录全部故障码和数据流；2）检查相关线束、插头、保险；3）检查对应传感器 / 执行器；4）清除故障码后试车，确认故障是否重现；5）涉及高压、气囊、制动等安全系统时，立即交给专业人员处理。</p><p style="color:#94a3b8;font-size:13px">本助手为本地规则版，不连接车辆，不发送任何控制指令。</p></div>';
+  el.innerHTML=html;
+}
+</script>
+</body>
+</html>
